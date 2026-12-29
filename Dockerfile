@@ -5,6 +5,7 @@ COPY pom.xml .
 RUN mvn -B dependency:go-offline
 
 COPY src ./src
+COPY lombok.config ./lombok.config
 RUN mvn -B -DskipTests clean package
 
 FROM eclipse-temurin:17-jre
