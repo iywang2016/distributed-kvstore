@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distributed Key-Value Store Simulation</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">DISTRIBUTED KEY-VALUE STORE</p>
+      <h1>Client Request Simulator</h1>
+      <p>Simulate client requests to a key-value store application running on a distributed environment.</p>
+    </header>
+    <section class="grid">
+      <form id="simulation-form" class="card controls">
+        <h2>Network Topology</h2>
+        <label>Replica groups<input id="replicaGroups" type="number" min="1" value="3"></label>
+        <label>Servers per group<input id="serversPerGroup" type="number" min="1" value="3"></label>
+        <label>Alive servers per group<input id="aliveServersPerGroup" type="number" min="1" value="3"></label>
+        <label>Shard masters<input id="shardMasters" type="number" min="1" value="3"></label>
+        <label>Alive shard masters<input id="aliveShardMasters" type="number" min="1" value="3"></label>
+        <label>Shards<input id="shards" type="number" min="1" value="6"></label>
+        <h2>Clients</h2>
+        <label>Concurrent clients<input id="concurrentClients" type="number" min="1" value="4"></label>
+        <label>Requests per client<input id="requestsPerClient" type="number" min="1" value="10"></label>
+        <h2>Network</h2>
+        <label>Message drop (%)<input id="messageDropPercent" type="number" min="0" max="100" value="5"></label>
+        <label>Message duplication (%)<input id="messageDuplicationPercent" type="number" min="0" max="100" value="2"></label>
+        <label>Average delay (ms)<input id="averageMessageDelayMillis" type="number" min="0" value="5"></label>
+        <label>Partition
+          <select id="partitionOption">
+            <option value="NONE">No partition</option>
+            <option value="ISOLATE_ONE_REPLICA">Isolate one replica per group</option>
+            <option value="ISOLATE_REPLICA_MINORITY">Isolate replica minority</option>
+            <option value="ISOLATE_MASTER_MINORITY">Isolate shard master minority</option>
+            <option value="ISOLATE_MULTIPLE_MINORITIES">Isolate both replica and shard master minorities</option>
+          </select>
+        </label>
+        <button type="submit">Start simulation</button>
+        <p id="form-error" class="error" role="alert"></p>
+      </form>
+      <section class="card status">
+        <h2>Simulation status</h2>
+        <div class="status-line">
+          <span id="status-pill" class="pill">IDLE</span>
+          <span id="progress">0 / 0 requests</span>
+        </div>
+        <div class="progress"><div id="progress-bar"></div></div>
+        <p id="status-detail">Configure the topology and start a run.</p>
+        <h3>Final key values</h3>
+        <pre id="values">No results yet.</pre>
+        <h3>Live network messages</h3>
+        <pre id="network-log">Waiting for a simulation.</pre>
+      </section>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
