@@ -1,0 +1,8 @@
+.git
+.gitignore
+.vscode
+target
+.idea
+*.iml
+*.log
+pom-effective.xml
