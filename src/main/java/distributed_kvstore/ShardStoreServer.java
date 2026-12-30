@@ -38,7 +38,6 @@ public class ShardStoreServer extends ShardStoreNode {
   private final Address[] group;
   private final int groupId;
   private Address paxosAddress;
-  // im going to scream claude is ahaving a field day with this one
   private Map<Integer, Pair<Set<Address>, ShardMoveRequest>> groupsThatIAmWaitingReply;
   private Set<Integer> shardsThatINeed;
   private int configNum; // this is technically redundant but im scared
@@ -906,7 +905,6 @@ public class ShardStoreServer extends ShardStoreNode {
           m.address(), Math.max(highestClientExe.getOrDefault(m.address(), m.seqId()), m.seqId()));
 
       if ((m.command() instanceof SingleKeyCommand skc)) {
-        // deepseek??????
 
         // Determine which shard takes care of this key
         int shardNum = keyToShard(skc.key());

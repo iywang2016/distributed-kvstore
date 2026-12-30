@@ -89,9 +89,6 @@ public class PaxosServer extends Node {
 
   /* -----------------------------------------------------------------------------------------------
    *  Interface Methods
-   *
-   *  Be sure to implement the following methods correctly. The test code uses them to check
-   *  correctness more efficiently.
    * ---------------------------------------------------------------------------------------------*/
 
   /**
@@ -188,7 +185,6 @@ public class PaxosServer extends Node {
       return;
     }
 
-    // LAB 4 ADDITIONS
     if (application != null && m.command().command() instanceof Query) {
       // read execution to not mess with state
       Result res = application.executeReadOnly(m.command().command());
@@ -542,7 +538,7 @@ public class PaxosServer extends Node {
       //      System.out.println("loopy 5");
       // Don't send to ourselves
       if (server.equals(this.address())) {
-        continue; // bu
+        continue;
       }
       send(p2a, server);
     }

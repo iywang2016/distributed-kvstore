@@ -58,15 +58,12 @@ public class KVStore implements Application {
     @NonNull private final String value;
   }
 
-  // Your code here...
-
   public final Map<String, String> storage = new HashMap<>();
 
   @Override
   public KVStoreResult execute(Command command) {
     if (command instanceof Get) {
       Get g = (Get) command;
-      // Your code here...
       if (storage.containsKey(g.key)) {
         return new GetResult(storage.get(g.key));
       }
@@ -75,14 +72,12 @@ public class KVStore implements Application {
 
     if (command instanceof Put) {
       Put p = (Put) command;
-      // Your code here...
       storage.put(p.key, p.value);
       return new PutOk();
     }
 
     if (command instanceof Append) {
       Append a = (Append) command;
-      // Your code here...
       if (!storage.containsKey(a.key)) {
         storage.put(a.key, a.value);
       } else {
